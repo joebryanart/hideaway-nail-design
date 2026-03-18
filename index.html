@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hideaway Nail Design | North Hollywood, CA | Russian Manicure · Lash Extensions · Esthetics</title>
+<meta name="description" content="Hideaway Nail Design — a cozy, elegant beauty studio in North Hollywood. Russian manicure & pedicure, lash extensions, hair, esthetics. Open 7 days. (747) 356-1653.">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --walnut:#3d2b1f;
+  --walnut-mid:#5a3e2e;
+  --walnut-light:#8a6a54;
+  --tan:#c4a882;
+  --tan-light:#ddc9ae;
+  --tan-pale:#f5ede0;
+  --cream:#faf6f0;
+  --warm-white:#fefcf8;
+  --marble:#f0ece6;
+  --gold:#b8893a;
+  --gold-light:#d4aa60;
+  --text:#2e1e14;
+  --muted:#8a7060;
+  --white:#ffffff;
+  --pad:clamp(20px,5vw,72px);
+}
+body{background:var(--cream);color:var(--text);font-family:'Raleway',sans-serif;font-weight:300;overflow-x:hidden;padding-bottom:72px}
+
+/* STICKY BAR */
+.sticky-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--walnut);border-top:2px solid var(--tan)}
+.sticky-bar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:11px 6px;text-decoration:none;color:rgba(255,255,255,0.5);font-size:10px;font-weight:400;letter-spacing:.8px;border-right:1px solid rgba(255,255,255,0.08);transition:color 0.2s,background 0.2s}
+.sticky-bar a:last-child{border-right:none}
+.sticky-bar a:hover{color:var(--tan-light)}
+.sticky-bar a.primary{background:var(--tan);color:var(--walnut);font-weight:500}
+.sticky-bar a.primary:hover{background:var(--tan-light)}
+.bar-icon{font-size:16px;line-height:1}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:clamp(12px,2vw,20px) var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px;transition:all 0.4s}
+nav.scrolled{background:rgba(250,246,240,0.97);backdrop-filter:blur(12px);box-shadow:0 1px 20px rgba(61,43,31,0.08)}
+.nav-logo{font-family:'Gilda Display',serif;font-size:clamp(15px,2.3vw,20px);color:var(--white);transition:color 0.4s;white-space:nowrap;flex-shrink:0;letter-spacing:1px}
+nav.scrolled .nav-logo{color:var(--walnut)}
+.nav-links{display:flex;gap:clamp(10px,2vw,28px);list-style:none;align-items:center}
+.nav-hide{display:none}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:clamp(10px,1.2vw,11px);letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;white-space:nowrap;font-weight:400}
+nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--tan-light)!important}
+nav.scrolled .nav-links a:hover{color:var(--walnut)!important}
+.nav-book{padding:clamp(7px,1vw,9px) clamp(14px,1.8vw,20px);border:1px solid rgba(255,255,255,0.4);color:var(--white)!important;border-radius:40px;transition:all 0.2s!important}
+nav.scrolled .nav-book{border-color:var(--tan);color:var(--walnut-mid)!important}
+.nav-book:hover{background:var(--tan)!important;color:var(--walnut)!important;border-color:var(--tan)!important}
+
+/* HERO */
+.hero{min-height:100svh;background:var(--walnut);position:relative;display:flex;align-items:flex-end;overflow:hidden;padding:clamp(100px,14vw,160px) var(--pad) clamp(44px,7vw,80px)}
+.hero-bg{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 30%,rgba(196,168,130,0.14) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 70% at 80% 80%,rgba(90,62,46,0.5) 0%,transparent 50%),
+    radial-gradient(ellipse 40% 40% at 65% 15%,rgba(184,137,58,0.08) 0%,transparent 45%)}
+/* Wood grain lines */
+.hero-grain{position:absolute;inset:0;opacity:.025;background:repeating-linear-gradient(92deg,transparent,transparent 60px,rgba(196,168,130,1) 61px,transparent 62px)}
+/* Big decorative background letter */
+.hero-deco{position:absolute;right:-2%;bottom:-10%;font-family:'Gilda Display',Georgia,serif;font-size:clamp(280px,45vw,520px);color:rgba(196,168,130,0.055);line-height:1;pointer-events:none;user-select:none;font-style:italic;z-index:0;letter-spacing:-10px}
+.hero-inner{position:relative;z-index:1;max-width:620px}
+.hero-tag{display:inline-flex;align-items:center;gap:12px;font-size:clamp(9px,1.3vw,10px);letter-spacing:4px;text-transform:uppercase;color:var(--tan-light);margin-bottom:clamp(16px,2.5vw,24px);animation:ease-in 0.7s ease both 0.1s}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--tan)}
+.hero-h1{font-family:'Gilda Display',Georgia,'Times New Roman',serif;font-size:clamp(48px,9.5vw,104px);color:var(--warm-white);line-height:.96;margin-bottom:clamp(12px,2vw,20px);animation:ease-in 0.7s ease both 0.2s;letter-spacing:0}
+.hero-h1 em{font-style:italic;color:var(--tan-light);display:block}
+.hero-divider{display:flex;align-items:center;gap:12px;margin-bottom:clamp(16px,2.5vw,24px);animation:ease-in 0.7s ease both 0.3s}
+.hero-divider-line{flex:1;max-width:60px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-divider-dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.hero-p{font-size:clamp(13px,1.8vw,15px);color:rgba(255,255,255,.42);line-height:1.9;max-width:420px;margin-bottom:clamp(28px,4vw,44px);animation:ease-in 0.7s ease both 0.35s;font-style:italic}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px;animation:ease-in 0.7s ease both 0.45s}
+.hero-fact{display:flex;align-items:center;gap:8px;background:rgba(196,168,130,0.1);border:1px solid rgba(196,168,130,0.2);border-radius:4px;padding:9px 14px;font-size:clamp(11px,1.4vw,13px);color:rgba(255,255,255,.65);letter-spacing:.3px}
+.hero-fact strong{color:var(--tan-light);font-weight:400}
+@keyframes ease-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* TICKER */
+.ticker{background:var(--tan);padding:11px 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-block;animation:ticker 28s linear infinite}
+.ticker-track span{font-size:clamp(9px,1.3vw,10px);letter-spacing:3.5px;text-transform:uppercase;color:var(--walnut);font-weight:500;margin:0 20px}
+.ticker-track .dot{color:rgba(61,43,31,.4);margin:0 4px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* QUICK STRIP */
+.quick-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));background:var(--tan-pale);border-bottom:1px solid var(--tan-light)}
+.quick-item{padding:clamp(14px,2.5vw,20px) clamp(16px,2.5vw,22px);border-right:1px solid var(--tan-light);text-decoration:none;color:var(--text);transition:background 0.2s}
+.quick-item:last-child{border-right:none}
+.quick-item:hover{background:var(--tan-light)}
+.quick-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-weight:500}
+.quick-val{font-family:'Gilda Display',serif;font-size:clamp(14px,2.3vw,19px);color:var(--walnut)}
+.quick-val.accent{color:var(--gold)}
+
+/* SECTION */
+.section{padding:clamp(48px,7vw,96px) var(--pad)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:var(--walnut-light);margin-bottom:14px;font-weight:500}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--tan);flex-shrink:0}
+.section-h2{font-family:'Gilda Display',serif;font-size:clamp(30px,5vw,56px);line-height:1.08;color:var(--walnut);margin-bottom:clamp(16px,2.5vw,28px)}
+.section-h2 em{font-style:italic;color:var(--gold)}
+
+/* ABOUT */
+.about-section{background:var(--marble);padding:clamp(48px,7vw,96px) var(--pad)}
+.about-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,5vw,80px);align-items:center}
+.about-text p{font-size:clamp(14px,1.8vw,16px);color:var(--muted);line-height:1.95;margin-bottom:clamp(14px,2vw,20px)}
+.about-text p strong{font-weight:500;color:var(--walnut)}
+.about-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,3vw,28px)}
+.about-pill{padding:7px 16px;border:1px solid var(--tan);color:var(--walnut-mid);font-size:11px;letter-spacing:1px;text-transform:uppercase;border-radius:40px;font-weight:500}
+/* Visual */
+.about-visual{background:var(--walnut);border-radius:16px;padding:clamp(32px,5vw,52px);text-align:center;position:relative;overflow:hidden}
+.about-visual::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(96deg,transparent,transparent 40px,rgba(196,168,130,0.04) 41px,transparent 42px)}
+.about-mono{font-family:'Gilda Display',serif;font-size:clamp(60px,14vw,120px);color:rgba(196,168,130,0.12);line-height:1;margin-bottom:8px;position:relative;z-index:1}
+.about-name{font-family:'Gilda Display',serif;font-size:clamp(18px,3vw,26px);color:var(--tan-light);letter-spacing:2px;position:relative;z-index:1}
+.about-sub{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-top:8px;position:relative;z-index:1}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(20px,3vw,28px);position:relative;z-index:1}
+.astat{border-top:1px solid rgba(196,168,130,0.15);padding-top:16px;text-align:left}
+.astat-num{font-family:'Gilda Display',serif;font-size:clamp(28px,5vw,40px);color:var(--gold-light);line-height:1}
+.astat-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:4px}
+
+/* SERVICES */
+.services-section{background:var(--cream);padding:clamp(48px,7vw,96px) var(--pad)}
+.services-lead{margin-bottom:clamp(28px,4vw,44px)}
+.services-lead p{font-size:clamp(13px,1.7vw,15px);color:var(--muted);line-height:1.85;margin-bottom:18px}
+.open-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;background:var(--tan-pale);border:1px solid var(--tan-light);border-radius:40px;font-size:clamp(11px,1.4vw,12px);color:var(--walnut-mid);font-weight:500;letter-spacing:.3px}
+.open-dot{width:6px;height:6px;background:#4caf7d;border-radius:50%;flex-shrink:0}
+.accordion{border:1px solid var(--tan-light);border-radius:14px;overflow:hidden;background:var(--warm-white)}
+.acc-item{border-bottom:1px solid var(--tan-light)}
+.acc-item:last-child{border-bottom:none}
+.acc-trigger{width:100%;background:var(--warm-white);border:none;cursor:pointer;padding:clamp(14px,2.5vw,18px) clamp(16px,3vw,24px);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;transition:background 0.2s;font-family:'Raleway',sans-serif}
+.acc-trigger:hover,.acc-trigger.open{background:var(--tan-pale)}
+.acc-left{display:flex;align-items:center;gap:clamp(10px,2vw,16px)}
+.acc-icon{font-size:clamp(18px,2.5vw,22px)}
+.acc-name{font-family:'Gilda Display',serif;font-size:clamp(17px,2.3vw,22px);color:var(--walnut)}
+.acc-arrow{width:24px;height:24px;border-radius:50%;border:1px solid var(--tan-light);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);flex-shrink:0;transition:transform 0.3s,background 0.2s}
+.acc-trigger.open .acc-arrow{transform:rotate(180deg);background:var(--walnut);border-color:var(--walnut);color:var(--white)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;background:var(--tan-pale);padding:0 clamp(16px,3vw,24px)}
+.acc-body.open{max-height:200px;padding:clamp(12px,2vw,16px) clamp(16px,3vw,24px)}
+.acc-desc{font-size:clamp(13px,1.6vw,14px);color:var(--muted);line-height:1.8;margin-bottom:12px;font-style:italic}
+.acc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:4px 12px;background:rgba(61,43,31,0.08);color:var(--walnut-mid);border-radius:40px;font-size:11px;font-weight:500;letter-spacing:.3px}
+
+/* REVIEWS */
+.review-section{background:var(--walnut);padding:clamp(48px,7vw,80px) var(--pad)}
+.review-section .eyebrow{color:var(--tan-light)}
+.review-section .eyebrow::before{background:var(--tan)}
+.review-section .section-h2{color:var(--warm-white)}
+.review-section .section-h2 em{color:var(--tan-light)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(12px,2vw,16px);margin-top:clamp(28px,4vw,40px)}
+.review-card{background:rgba(196,168,130,0.07);border:1px solid rgba(196,168,130,0.15);border-radius:12px;padding:clamp(18px,3vw,24px);transition:border-color 0.2s}
+.review-card:hover{border-color:rgba(196,168,130,0.3)}
+.review-stars{color:var(--gold-light);font-size:13px;letter-spacing:2px;margin-bottom:10px}
+.review-text{font-size:clamp(13px,1.6vw,14px);color:rgba(255,255,255,.55);line-height:1.8;font-style:italic;margin-bottom:12px}
+.review-author{font-size:11px;color:rgba(255,255,255,.28);letter-spacing:1px;text-transform:uppercase}
+
+/* HOURS */
+.hours-section{background:var(--marble);padding:clamp(48px,7vw,96px) var(--pad)}
+.hours-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(28px,5vw,72px);margin-top:clamp(24px,4vw,40px);align-items:start}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table tr{border-bottom:1px solid var(--tan-light)}
+.hours-table tr:last-child{border-bottom:none}
+.hours-table td{padding:clamp(10px,1.5vw,13px) 0;font-size:clamp(13px,1.6vw,14px)}
+.hours-table .day{color:var(--muted)}
+.hours-table .time{color:var(--walnut-mid);text-align:right;font-weight:400}
+.hours-table .time.sun{color:var(--gold)}
+.hours-table tr.today .day{color:var(--walnut);font-weight:500}
+.hours-table tr.today .time{font-weight:500}
+.contact-stack{display:flex;flex-direction:column;gap:clamp(12px,2vw,14px)}
+.contact-tile{background:var(--warm-white);border-radius:12px;padding:clamp(16px,2.5vw,22px);border:1px solid var(--tan-light);transition:box-shadow 0.2s,border-color 0.2s}
+.contact-tile:hover{border-color:var(--tan);box-shadow:0 4px 20px rgba(61,43,31,0.07)}
+.contact-tile-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.contact-tile-val{font-family:'Gilda Display',serif;font-size:clamp(20px,3.2vw,26px);color:var(--walnut);text-decoration:none;display:block;transition:color 0.2s}
+.contact-tile-val:hover{color:var(--gold)}
+.contact-tile-sub{font-size:clamp(11px,1.4vw,13px);color:var(--muted);margin-top:4px;line-height:1.5}
+.dir-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 16px;background:var(--tan-pale);border:1px solid var(--tan-light);color:var(--walnut-mid);border-radius:40px;font-size:12px;font-weight:500;text-decoration:none;transition:all 0.2s}
+.dir-btn:hover{background:var(--walnut);color:var(--white);border-color:var(--walnut)}
+
+/* BOOKING */
+.booking-section{background:var(--cream);padding:clamp(48px,7vw,96px) var(--pad)}
+.booking-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,5vw,80px);align-items:center}
+.booking-intro{font-size:clamp(13px,1.7vw,15px);color:var(--muted);line-height:1.85;margin-top:14px;font-style:italic}
+.booking-form{background:var(--warm-white);border-radius:20px;padding:clamp(24px,4vw,44px);border:1px solid var(--tan-light);box-shadow:0 8px 40px rgba(61,43,31,0.06)}
+.form-title{font-family:'Gilda Display',serif;font-size:clamp(22px,3.5vw,30px);color:var(--walnut);margin-bottom:clamp(20px,3vw,28px)}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 14px;background:var(--cream);border:1px solid var(--tan-light);border-radius:10px;color:var(--text);font-family:'Raleway',sans-serif;font-size:clamp(13px,1.5vw,14px);font-weight:300;outline:none;transition:border-color 0.2s;appearance:none;-webkit-appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--tan)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted)}
+.form-group textarea{min-height:68px;resize:vertical}
+.form-submit{width:100%;padding:clamp(13px,2vw,16px);background:var(--walnut);color:var(--white);border:none;border-radius:40px;font-family:'Raleway',sans-serif;font-size:clamp(13px,1.5vw,14px);font-weight:400;letter-spacing:1px;cursor:pointer;transition:background 0.2s;margin-top:4px}
+.form-submit:hover{background:var(--walnut-mid)}
+
+/* FOOTER */
+footer{background:var(--walnut);padding:clamp(36px,5vw,56px) var(--pad) clamp(20px,3vw,28px)}
+.footer-logo{font-family:'Gilda Display',serif;font-size:clamp(20px,3.5vw,28px);color:var(--warm-white);margin-bottom:10px;letter-spacing:.5px}
+.footer-logo em{font-style:italic;color:var(--tan-light)}
+.footer-tagline{font-size:clamp(12px,1.5vw,13px);color:rgba(255,255,255,.3);line-height:1.8;margin-bottom:14px;max-width:380px;font-style:italic}
+.footer-phone{font-family:'Gilda Display',serif;font-size:clamp(20px,3vw,24px);color:var(--tan-light);text-decoration:none;display:block;margin-bottom:clamp(24px,4vw,36px);transition:color 0.2s}
+.footer-phone:hover{color:var(--white)}
+.footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:clamp(20px,3vw,40px);padding-bottom:clamp(20px,3vw,28px);border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:clamp(16px,2vw,20px)}
+.footer-col h4{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;font-weight:500}
+.footer-col ul{list-style:none}
+.footer-col ul li{font-size:clamp(11px,1.4vw,13px);color:rgba(255,255,255,.35);margin-bottom:8px;line-height:1.5}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:11px;color:rgba(255,255,255,.14)}
+.footer-seo{font-size:10px;color:rgba(255,255,255,.08)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(min-width:640px){
+  body{padding-bottom:0}
+  .sticky-bar{display:none}
+  .nav-hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <a href="tel:7473561653" class="primary"><span class="bar-icon">📞</span>Call Now</a>
+  <a href="sms:7473561653"><span class="bar-icon">💬</span>Text Us</a>
+  <a href="https://www.google.com/maps/search/Hideaway+Nail+Design+12508+Vanowen+North+Hollywood" target="_blank"><span class="bar-icon">📍</span>Directions</a>
+  <a href="#booking"><span class="bar-icon">📅</span>Book</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Hideaway Nail Design</div>
+  <ul class="nav-links">
+    <li class="nav-hide"><a href="#about">About</a></li>
+    <li class="nav-hide"><a href="#services">Services</a></li>
+    <li class="nav-hide"><a href="#hours">Hours</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-deco">H</div>
+  <div class="hero-inner">
+    <div class="hero-tag">Vanowen St · North Hollywood, CA</div>
+    <h1 class="hero-h1">Your<br><em>Hideaway.</em></h1>
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-dot"></div>
+    </div>
+    <p class="hero-p">"Welcome to our cozy and elegant space for full beauty services."</p>
+    <div class="hero-facts">
+      <div class="hero-fact"><strong>4.5 ★</strong> Google Rating</div>
+      <div class="hero-fact"><strong>Open</strong> 7 Days a Week</div>
+      <div class="hero-fact"><strong>📞</strong> (747) 356-1653</div>
+      <div class="hero-fact"><strong>✦ Russian</strong> Manicure Specialists</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Russian Manicure</span><span class="dot">✦</span><span>Russian Pedicure</span><span class="dot">✦</span><span>Lash Extensions</span><span class="dot">✦</span><span>Hair Services</span><span class="dot">✦</span><span>Esthetics</span><span class="dot">✦</span><span>Nail Art</span><span class="dot">✦</span><span>Gel Nails</span><span class="dot">✦</span><span>Waxing</span><span class="dot">✦</span><span>Open 7 Days</span><span class="dot">✦</span><span>Russian Manicure</span><span class="dot">✦</span><span>Russian Pedicure</span><span class="dot">✦</span><span>Lash Extensions</span><span class="dot">✦</span><span>Hair Services</span><span class="dot">✦</span><span>Esthetics</span><span class="dot">✦</span><span>Nail Art</span><span class="dot">✦</span><span>Gel Nails</span><span class="dot">✦</span><span>Waxing</span><span class="dot">✦</span><span>Open 7 Days</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- QUICK STRIP -->
+<div class="quick-strip reveal">
+  <a href="tel:7473561653" class="quick-item">
+    <div class="quick-label">Call Us</div>
+    <div class="quick-val accent">(747) 356-1653</div>
+  </a>
+  <div class="quick-item">
+    <div class="quick-label">Today's Hours</div>
+    <div class="quick-val" id="hours-today">10am – 7pm</div>
+  </div>
+  <div class="quick-item">
+    <div class="quick-label">Location</div>
+    <div class="quick-val">Vanowen, North Hollywood</div>
+  </div>
+  <div class="quick-item">
+    <div class="quick-label">Specialty</div>
+    <div class="quick-val accent">Russian Manicure</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section reveal" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="eyebrow">Our Studio</div>
+      <h2 class="section-h2">Cozy, elegant,<br><em>beautifully done.</em></h2>
+      <p>Hideaway Nail Design is an intimate beauty studio founded by <strong>Arevik Mikayelyan and Sona Manukian</strong> — two passionate beauty professionals who set out to create something different from the typical nail salon experience.</p>
+      <p>Specializing in the <strong>Russian manicure and pedicure technique</strong>, our team delivers a level of precision and care you won't find everywhere. We've created a warm, welcoming space where every service feels personal and unhurried.</p>
+      <div class="about-pills">
+        <div class="about-pill">✦ Founded 2024</div>
+        <div class="about-pill">✦ Russian Technique</div>
+        <div class="about-pill">✦ Full Beauty Studio</div>
+        <div class="about-pill">✦ @hideaway_nail_design</div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-mono">HND</div>
+      <div class="about-name">Hideaway Nail Design</div>
+      <div class="about-sub">Beauty Studio · North Hollywood CA</div>
+      <div class="about-stats">
+        <div class="astat">
+          <div class="astat-num">4.5</div>
+          <div class="astat-label">Google Stars</div>
+        </div>
+        <div class="astat">
+          <div class="astat-num">72</div>
+          <div class="astat-label">Reviews</div>
+        </div>
+        <div class="astat">
+          <div class="astat-num">323</div>
+          <div class="astat-label">Instagram Posts</div>
+        </div>
+        <div class="astat">
+          <div class="astat-num">7</div>
+          <div class="astat-label">Days Open</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section reveal" id="services">
+  <div class="services-lead">
+    <div class="eyebrow">Services</div>
+    <h2 class="section-h2">Full beauty,<br><em>one studio.</em></h2>
+    <p>From our signature Russian manicure to lash extensions, hair, and esthetics — we're a complete beauty destination tucked away in North Hollywood.</p>
+    <div class="open-pill"><div class="open-dot"></div>Open 7 Days · Mon–Fri 10am–7pm</div>
+  </div>
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">💅</span><span class="acc-name">Russian Manicure</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Our signature specialty. A dry technique using electric file for ultra-precise cuticle work, a flawless finish, and results that last significantly longer than a traditional manicure.</div>
+        <div class="acc-tags"><span class="tag">Dry Technique</span><span class="tag">Electric File</span><span class="tag">Gel Polish</span><span class="tag">Nail Art</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">🦶</span><span class="acc-name">Russian Pedicure</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">The Russian technique applied to feet — meticulous, dry, and incredibly thorough. A level of pedicure care unlike anything you've experienced before.</div>
+        <div class="acc-tags"><span class="tag">Dry Technique</span><span class="tag">Callus Care</span><span class="tag">Gel Polish</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">💎</span><span class="acc-name">Gel & Nail Extensions</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Full nail services including gel, acrylic, and extensions. Custom shapes and lengths built for durability and style.</div>
+        <div class="acc-tags"><span class="tag">Gel Nails</span><span class="tag">Acrylic</span><span class="tag">Extensions</span><span class="tag">Fills</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">👁️</span><span class="acc-name">Lash Extensions</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Natural-looking lash extensions applied with precision. Classic, hybrid, and volume options available.</div>
+        <div class="acc-tags"><span class="tag">Classic</span><span class="tag">Hybrid</span><span class="tag">Volume</span><span class="tag">Fills</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">💇</span><span class="acc-name">Hair Services</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Full hair services available in our studio. Cuts, color, blowouts, and treatments by skilled stylists.</div>
+        <div class="acc-tags"><span class="tag">Cut & Style</span><span class="tag">Color</span><span class="tag">Blowout</span><span class="tag">Treatments</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">✨</span><span class="acc-name">Esthetician Services</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Professional skincare and waxing services performed by licensed estheticians. Facials, waxing, and skin treatments.</div>
+        <div class="acc-tags"><span class="tag">Facial</span><span class="tag">Waxing</span><span class="tag">Skin Treatments</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="review-section reveal">
+  <div class="eyebrow">Client Love</div>
+  <h2 class="section-h2">What clients<br><em>are saying.</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"First time getting a Russian manicure and I am absolutely obsessed. The detail work is incredible — my nails have never looked this clean and perfect."</div>
+      <div class="review-author">— Google Review · North Hollywood</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"This place is a hidden gem. Beautiful, cozy studio, super professional team, and my lash extensions are stunning. Already booked my next appointment."</div>
+      <div class="review-author">— Google Review · North Hollywood</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"The Russian pedicure completely changed my life. I've been getting regular pedicures for years and nothing comes close to this. Worth every penny."</div>
+      <div class="review-author">— Google Review · North Hollywood</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours-section reveal" id="hours">
+  <div class="eyebrow">Hours & Location</div>
+  <h2 class="section-h2">Find your<br><em>hideaway.</em></h2>
+  <div class="hours-inner">
+    <table class="hours-table">
+      <tr><td class="day">Monday</td><td class="time">10:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Tuesday</td><td class="time">10:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Wednesday</td><td class="time">10:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Thursday</td><td class="time">10:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Friday</td><td class="time">10:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Saturday</td><td class="time">10:00 AM – 6:00 PM</td></tr>
+      <tr><td class="day">Sunday</td><td class="time sun">10:00 AM – 5:00 PM</td></tr>
+    </table>
+    <div class="contact-stack">
+      <div class="contact-tile">
+        <div class="contact-tile-label">Phone</div>
+        <a href="tel:7473561653" class="contact-tile-val">(747) 356-1653</a>
+        <div class="contact-tile-sub">Call or text to book your appointment</div>
+      </div>
+      <div class="contact-tile">
+        <div class="contact-tile-label">Address</div>
+        <div class="contact-tile-val" style="font-size:clamp(16px,2.5vw,20px);cursor:default">12508 Vanowen St</div>
+        <div class="contact-tile-sub">North Hollywood, CA 91605 · Wheelchair accessible · Free parking</div>
+        <a href="https://www.google.com/maps/search/Hideaway+Nail+Design+12508+Vanowen+North+Hollywood" target="_blank" class="dir-btn">📍 Get Directions</a>
+      </div>
+      <div class="contact-tile">
+        <div class="contact-tile-label">Instagram</div>
+        <a href="https://www.instagram.com/hideaway_nail_design/" target="_blank" class="contact-tile-val" style="font-size:clamp(14px,2vw,18px)">@hideaway_nail_design</a>
+        <div class="contact-tile-sub">323 posts · Follow us for nail inspo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section reveal" id="booking">
+  <div class="booking-inner">
+    <div>
+      <div class="eyebrow">Book Your Visit</div>
+      <h2 class="section-h2">Reserve your<br><em>moment.</em></h2>
+      <p class="booking-intro">Step into your hideaway. Request a time and service below — walk-ins also welcome 7 days a week.</p>
+    </div>
+    <div class="booking-form">
+      <div class="form-title">Request Appointment</div>
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="First name"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="(747) 000-0000"></div>
+      </div>
+      <div class="form-group">
+        <label>Service</label>
+        <select>
+          <option>Russian Manicure</option>
+          <option>Russian Pedicure</option>
+          <option>Russian Mani + Pedi</option>
+          <option>Gel Manicure (Classic)</option>
+          <option>Gel Pedicure</option>
+          <option>Nail Extensions</option>
+          <option>Lash Extensions (Classic)</option>
+          <option>Lash Extensions (Volume)</option>
+          <option>Lash Fill</option>
+          <option>Hair Service</option>
+          <option>Facial</option>
+          <option>Waxing</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date</label><input type="date"></div>
+        <div class="form-group">
+          <label>Time</label>
+          <select>
+            <option>Morning (10am–12pm)</option>
+            <option>Afternoon (12pm–4pm)</option>
+            <option>Late (4pm–7pm)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Notes or Inspo</label><textarea placeholder="Nail design ideas, references, or any special requests..."></textarea></div>
+      <button class="form-submit">Request Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><em>Hideaway</em> Nail Design</div>
+  <div class="footer-tagline">"A cozy and elegant space for full beauty services." North Hollywood, CA — open 7 days.</div>
+  <a href="tel:7473561653" class="footer-phone">(747) 356-1653</a>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li>Russian Manicure & Pedicure</li>
+        <li>Gel & Nail Extensions</li>
+        <li>Lash Extensions</li>
+        <li>Hair Services</li>
+        <li>Esthetician & Facials</li>
+        <li>Waxing</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li>12508 Vanowen St<br>North Hollywood, CA 91605</li>
+        <li>Mon–Fri: 10am–7pm</li>
+        <li>Saturday: 10am–6pm</li>
+        <li>Sunday: 10am–5pm</li>
+        <li>@hideaway_nail_design</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Hideaway Nail Design · North Hollywood, CA 91605</p>
+    <p class="footer-seo">hideaway nail design north hollywood · russian manicure north hollywood · lash extensions north hollywood · nail salon vanowen</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}})},{threshold:0.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const hmap={Monday:'10am – 7pm',Tuesday:'10am – 7pm',Wednesday:'10am – 7pm',Thursday:'10am – 7pm',Friday:'10am – 7pm',Saturday:'10am – 6pm',Sunday:'10am – 5pm'};
+const today=days[new Date().getDay()];
+const el=document.getElementById('hours-today');
+if(el)el.textContent=hmap[today]||'—';
+document.querySelectorAll('.hours-table tr').forEach(row=>{if(row.querySelector('.day')?.textContent.trim()===today)row.classList.add('today')});
+function toggleAcc(btn){const body=btn.nextElementSibling;const isOpen=btn.classList.contains('open');document.querySelectorAll('.acc-trigger').forEach(b=>{b.classList.remove('open');b.nextElementSibling.classList.remove('open')});if(!isOpen){btn.classList.add('open');body.classList.add('open')}}
+</script>
+</body>
+</html>
